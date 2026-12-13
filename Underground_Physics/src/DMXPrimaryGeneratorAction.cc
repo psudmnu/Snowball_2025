@@ -96,10 +96,11 @@ void DMXPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent) {
  // G4long fEventSeeds [2] = {9876, 54321};
  // CLHEP::HepRandom::setTheSeeds(fEventSeeds);
 
-  particleGun->GeneratePrimaryVertex(anEvent);
-
-
-  energy_pri = particleGun->GetParticleEnergy();
+ particleGun->GeneratePrimaryVertex(anEvent); //added for random energy spectrum
+ 
+ #ifndef DMXENV_GPS_USE
+    energy_pri = particleGun->GetParticleEnergy();
+ #endif
 
   //Fill ntuple #1
   G4AnalysisManager* man = G4AnalysisManager::Instance();

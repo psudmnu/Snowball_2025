@@ -201,10 +201,10 @@ DMXParticleSourceMessenger::DMXParticleSourceMessenger
   // energy distribution
   energytypeCmd = new G4UIcmdWithAString("/dmx/gun/energytype",this);
   energytypeCmd->SetGuidance("Sets energy distribution type");
-  energytypeCmd->SetGuidance("Possible variables are: Mono");
+  energytypeCmd->SetGuidance("Possible variables are: Mono, RandomRange");
   energytypeCmd->SetParameterName("EnergyDis",true,true);
   energytypeCmd->SetDefaultValue("Mono");
-  energytypeCmd->SetCandidates("Mono");
+  energytypeCmd->SetCandidates("Mono RandomRange"); //RandomRange added here and in line 204 for energy distribution addition 11.22.26
 
   // verbosity
   verbosityCmd = new G4UIcmdWithAnInteger("/dmx/gun/verbose",this);

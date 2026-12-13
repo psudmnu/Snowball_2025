@@ -90,16 +90,17 @@ DMXParticleSource::DMXParticleSource() {
   Confine = false;
   VolName = "NULL";
 
- // AngDistType = "iso"; 
- AngDistType = "randominward"; //can I keep iso and get the theta phi bounds.rnadominward a change that leads to not running 
+ AngDistType = "iso"; 
+ /*AngDistType = "randominward"; //can I keep iso and get the theta phi bounds.rnadominward a change that leads to not running 
   MinTheta = 0;
   MaxTheta = 1./6.*pi; //0-3/8pi
   MinPhi = 0.;
-  MaxPhi = 2*pi;
+  MaxPhi = 2*pi;*/
 
   EnergyDisType = "Mono";
   MonoEnergy = 1*MeV;
 
+  
   verbosityLevel = 0;
 
   theMessenger = new DMXParticleSourceMessenger(this);
@@ -374,7 +375,6 @@ void DMXParticleSource::GenerateMonoEnergetic()
   particle_energy = MonoEnergy;
 }
 
-
 void DMXParticleSource::SetVerbosity(int vL)
 {
   verbosityLevel = vL;
@@ -447,11 +447,20 @@ void DMXParticleSource::GeneratePrimaryVertex(G4Event *evt)
     // Energy stuff
   if(EnergyDisType == "Mono")
     GenerateMonoEnergetic();
+  
+   //added for random energy distribution
+
+  else if(EnergyDisType == "RandomRange")
+{
+   particle_energy = 0.01*eV;
+    G4double Emin = 0.01*eV;
+    G4double Emax = 10000*MeV;
+    particle_energy = Emin + G4UniformRand()*(Emax-Emin);
+}
   else
     G4cout << "Error: EnergyDisType has unusual value" << G4endl;
 
-    
-  
+     
   // create a new vertex
   G4PrimaryVertex* vertex = 
     new G4PrimaryVertex(particle_position,particle_time);

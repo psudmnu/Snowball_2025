@@ -345,7 +345,7 @@ G4VPhysicalVolume* DMXDetectorConstruction::Construct() {
   // G4Tubs* metallid = new G4Tubs("metallid",0.*cm, 3.75*cm, 0.2*cm, 0.*deg, 360.*deg);
                     //inner radius, outer radius, thickness, degree start, degree finish 
 
-
+//0.51967cm half height for water in cyllinder to match 22g water. this value 
    G4Tubs* tubewater = new G4Tubs("tube_water", 0.0*cm, 1.775*cm-0.01*mm, 0.545*cm, 0. *deg, 360. *deg);
    G4Sphere* tubewaterbase = new G4Sphere("tube_waterbase",0.0*cm, 1.775*cm-0.01*mm, 0.0*deg, 360*deg, 90*deg, 180.0*deg);
 
